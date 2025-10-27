@@ -45,4 +45,19 @@ function generatePassword() {
   return password;
 }
 
-console.log(generatePassword());
+let generatePasswordBtn = document.getElementById("gp-btn-el");
+let passwordElements = document.querySelectorAll(".pass");
+
+generatePasswordBtn.addEventListener("click", function () {
+  for (let i = 0; i < passwordElements.length; i++) {
+    passwordElements[i].textContent = generatePassword();
+  }
+});
+
+passwordElements.forEach((item) =>
+  item.addEventListener("click", function () {
+    navigator.clipboard.writeText(item.textContent);
+
+    alert("Copied to the clipboard!");
+  })
+);
