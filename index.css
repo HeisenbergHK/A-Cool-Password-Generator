@@ -1,113 +1,226 @@
 /* 9_password_generator styles */
 
 body {
-    background-color: black;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+  background-color: black;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 
-    /* border: 5px solid wheat; */
-    min-height: 60vw;
+  /* border: 5px solid wheat; */
+  min-height: 60vw;
 }
 
 #main {
-    /* border: 2px solid wheat; */
-    background-color: #1E2836;
-    box-shadow: 0px 0px 100px #212c3b;
-    padding: 40px 60px 30px 60px;
-    border-radius: 40px;
+  /* border: 2px solid wheat; */
+  background-color: #1e2836;
+  box-shadow: 0px 0px 100px #212c3b;
+  padding: 40px 60px 30px 60px;
+  border-radius: 40px;
 
-    /* display: flex; */
-    /* flex-direction: column; */
-    /* align-items: start; */
+  /* display: flex; */
+  /* flex-direction: column; */
+  /* align-items: start; */
 }
 
 h1 {
-    color: aliceblue;
-    font-family: "Inter", sans-serif;
-    font-weight: 700;
-    font-size: 50px;
-    margin: 0px;
+  color: aliceblue;
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 50px;
+  margin: 0px;
 
-    /* border: 5px solid wheat; */
+  /* border: 5px solid wheat; */
 }
 
 h2 {
-    color: #BCC2CD;
-    font-family: "Inter", sans-serif;
-    font-weight: 300;
+  color: #bcc2cd;
+  font-family: "Inter", sans-serif;
+  font-weight: 300;
 
-    margin: 10px 0px 70px 0px;
+  margin: 10px 0px 50px 0px;
 }
 
 #title-el {
-    color: #4CDD84;
+  color: #4cdd84;
+}
+
+#checkbox-section {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 per row */
+  gap: 40px 60px; /* row gap, column gap */
+  /* justify-content: start;
+  text-align: center; */
+
+  color: #dee2e9;
+  font-family: "Inter", sans-serif;
+  font-size: 26px;
+
+  margin: 0px 0px 45px 0px;
+
+  /* border: 5px solid wheat; */
 }
 
 #gp-btn-el {
-    background-color: #12B981;
-    font-family: "Inter", sans-serif;
-    font-size: 22px;
-    padding: 10px 20px;
-    color: #E8F2ED;
-    text-shadow: 0px 0px 1px rgba(255, 255, 255, 0.357);
+  background-color: #12b981;
+  font-family: "Inter", sans-serif;
+  font-size: 22px;
+  padding: 10px 20px;
+  color: #e8f2ed;
+  text-shadow: 0px 0px 1px rgba(255, 255, 255, 0.357);
 
-    cursor: pointer;
+  cursor: pointer;
 
-    border-radius: 10px;
-    border: none;
+  border-radius: 10px;
+  border: none;
 }
 
 #line-el {
-    margin: 30px 0px;
-    width: 50vw;
-    min-width: 100%; 
-    max-width: 500px;
-    margin: 32px 7px;
+  margin: 30px 0px;
+  width: 50vw;
+  min-width: 100%;
+  max-width: 500px;
+  margin: 32px 7px;
 
-    height: 1px;
-    background-color: #E8F2ED;
-    opacity: 0.1; /* makes it gentle on the eyes */
-    border: none;
-    border-radius: 10px;
+  height: 1px;
+  background-color: #e8f2ed;
+  opacity: 0.1; /* makes it gentle on the eyes */
+  border: none;
+  border-radius: 10px;
 }
 
 #result-sec {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
 
-    /* border: 5px solid wheat; */
-    min-height: 115px;
-    height: auto;
-    /* height: auto; */
-    /* gap: 10px; */
-
+  /* border: 5px solid wheat; */
+  min-height: 115px;
+  height: auto;
+  /* height: auto; */
+  /* gap: 10px; */
 }
 
 .pass {
-    background-color: #27354A;
-    font-family: "Inter", sans-serif;
-    font-size: 21px;
-    padding: 11px 20px;
-    color: #4CDD84;
-    text-shadow: 0px 0px .5px;
-    min-width: 90%;
-    max-width: 100px;
+  background-color: #27354a;
+  font-family: "Inter", sans-serif;
+  font-size: 21px;
+  padding: 11px 20px;
+  color: #4cdd84;
+  text-shadow: 0px 0px 0.5px;
+  min-width: 90%;
+  max-width: 100px;
 
-    padding: 10px 20px;
-    margin: 0px 0px 10px 0px;
+  padding: 10px 20px;
+  margin: 0px 0px 10px 0px;
 
-    border-radius: 10px;
-    border: none;
+  border-radius: 10px;
+  border: none;
 
-    cursor: pointer;
+  cursor: pointer;
 
-
-    /* text-overflow: ellipsis; */
-    word-wrap: break-word;
-    /* overflow: hidden; */
+  /* text-overflow: ellipsis; */
+  word-wrap: break-word;
+  /* overflow: hidden; */
 }
 
+.checkbox {
+  cursor: pointer;
+  padding: 5px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+
+  text-shadow: 1px 1px 1px #dee2e955;
+
+  /* border: 5px solid wheat; */
+}
+
+.checkbox input {
+  position: absolute;
+  opacity: 0;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  position: relative;
+  /* top: 0; */
+  /* left: 0; */
+  height: 22px;
+  width: 22px;
+  background-color: #eee;
+
+  border: none;
+  border-radius: 5px;
+}
+
+.checkmark::after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 7px;
+  top: 2px;
+  width: 6px;
+  height: 12px;
+  border: solid #4cdd84;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+.checkbox input:checked ~ .checkmark::after {
+  display: block;
+}
+
+.checkbox input:checked ~ .checkmark {
+  background-color: #1e2836;
+  box-shadow: inset 0 0 0 2px #4cdd84;
+  transform: scale(1.05);
+}
+
+.checkbox:hover .checkmark {
+  background-color: #32435c;
+}
+
+.checkbox:hover {
+  color: #99adca;
+}
+
+#btn-and-length {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* space between button and input */
+  margin-bottom: 30px;
+}
+
+#length-label {
+  color: #dee2e9;
+  text-shadow: 1px 1px 1px #dee2e955;
+  font-family: "Inter", sans-serif;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-shadow: 1px 1px 1px #dee2e955;
+
+  margin: 0px 0px 0px 45px;
+}
+
+#input-length {
+  /* width: 80px; */
+  padding: 6px 10px;
+  font-size: 20px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background-color: #27354a;
+  color: #4cdd84;
+  text-align: center;
+}
+
+#input-length::placeholder {
+  color: #bcc2cd;
+}

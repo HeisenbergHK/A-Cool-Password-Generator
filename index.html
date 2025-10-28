@@ -23,8 +23,36 @@
       </h1>
       <h2>never use an insecure password again.</h2>
 
-      <button id="gp-btn-el">Generate passwords</button>
-      <!-- <input type="text"> -->
+      <div id="checkbox-section">
+        <label class="checkbox"
+          ><input type="checkbox" id="lowercase-checkbox" value="onm" checked />
+          <span class="checkmark"></span>
+          lowercase</label
+        >
+        <label class="checkbox"
+          ><input type="checkbox" id="uppercase-checkbox" checked />
+          <span class="checkmark"></span>
+          uppercase</label
+        >
+        <label class="checkbox"
+          ><input type="checkbox" id="number-checkbox" checked />
+          <span class="checkmark"></span>
+          numbers</label
+        >
+        <label class="checkbox"
+          ><input type="checkbox" id="symbol-checkbox" checked />
+          <span class="checkmark"></span>
+          symbols</label
+        >
+      </div>
+
+      <div id="btn-and-length">
+        <button id="gp-btn-el">Generate passwords</button>
+        <label id="length-label"
+          >Length:
+          <input type="number" id="input-length" required min="1" max="256"
+        /></label>
+      </div>
 
       <hr id="line-el" />
 

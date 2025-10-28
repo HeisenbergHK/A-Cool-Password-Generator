@@ -1,14 +1,56 @@
-// 9_password_generator script
-
+// All the ingredient for a strong password
 const lowercase = "abcdefghijklmnopqrstuvwxyz".split("");
 const uppercase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 const numbers = "0123456789".split("");
 const symbols = "!@#$%^&*()_+[]{}|;:,.<>?".split("");
 
-let hasLowercase = true;
-let hasUppercase = true;
-let hasNumber = true;
-let hasSymbol = true;
+// Checkboxes
+let lowercaseCheckbox = document.getElementById("lowercase-checkbox");
+let uppercaseCheckbox = document.getElementById("uppercase-checkbox");
+let numberCheckbox = document.getElementById("number-checkbox");
+let symbolCheckbox = document.getElementById("symbol-checkbox");
+
+// To be or not to be, that's the question
+let hasLowercase = lowercaseCheckbox.checked;
+let hasUppercase = uppercaseCheckbox.checked;
+let hasNumber = numberCheckbox.checked;
+let hasSymbol = symbolCheckbox.checked;
+
+lowercaseCheckbox.addEventListener("change", function () {
+  if (lowercaseCheckbox.checked === true) {
+    hasLowercase = true;
+  } else {
+    hasLowercase = false;
+  }
+  // console.log(hasLowercase)
+});
+
+uppercaseCheckbox.addEventListener("change", function () {
+  if (uppercaseCheckbox.checked === true) {
+    hasUppercase = true;
+  } else {
+    hasUppercase = false;
+  }
+  // console.log(hasUppercase);
+});
+
+numberCheckbox.addEventListener("change", function () {
+  if (numberCheckbox.checked === true) {
+    hasNumber = true;
+  } else {
+    hasNumber = false;
+  }
+  // console.log(hasNumber);
+});
+
+symbolCheckbox.addEventListener("change", function () {
+  if (symbolCheckbox.checked === true) {
+    hasSymbol = true;
+  } else {
+    hasSymbol = false;
+  }
+  // console.log(hasSymbol);
+});
 
 function getFinalArray() {
   let chars = [];
@@ -32,13 +74,27 @@ function getFinalArray() {
   return chars;
 }
 
-let length = 15;
+let passwordLengthElement = document.getElementById("input-length");
+passwordLengthElement.value = 15;
+let passwordLength = passwordLengthElement.value;
+
+passwordLengthElement.addEventListener("change", function () {
+  const length = Number(passwordLengthElement.value);
+  if (length <= 0) {
+    alert("Dude, Increase the length!");
+  }
+  passwordLength = length;
+  console.log(length);
+});
 
 function generatePassword() {
   const chars = getFinalArray();
   let password = "";
-  for (let i = 0; i < length; i++) {
-    randomIndex = Math.floor(Math.random() * chars.length);
+
+  if (chars.passwordLength === 0 || passwordLength === 0) return null;
+
+  for (let i = 0; i < passwordLength; i++) {
+    let randomIndex = Math.floor(Math.random() * chars.length);
     password += chars[randomIndex];
   }
 
@@ -48,14 +104,26 @@ function generatePassword() {
 let generatePasswordBtn = document.getElementById("gp-btn-el");
 let passwordElements = document.querySelectorAll(".pass");
 
-generatePasswordBtn.addEventListener("click", function () {
+function updatePassword() {
   for (let i = 0; i < passwordElements.length; i++) {
-    passwordElements[i].textContent = generatePassword();
+    const password = generatePassword();
+
+    if (!password) {
+      alert("I can't make password using thin air!");
+      break;
+    } else {
+      passwordElements[i].textContent = password;
+    }
   }
-});
+}
+
+generatePasswordBtn.addEventListener("click", updatePassword);
 
 passwordElements.forEach((item) =>
   item.addEventListener("click", function () {
+    if (item.textContent.trim() === "") {
+      return;
+    }
     navigator.clipboard.writeText(item.textContent);
 
     alert("Copied to the clipboard!");
