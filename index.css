@@ -211,7 +211,7 @@ h2 {
 
 #input-length {
   /* width: 80px; */
-  padding: 6px 10px;
+  padding: 6px 10px 6px 20px;
   font-size: 20px;
   border-radius: 8px;
   border: none;
@@ -219,6 +219,8 @@ h2 {
   background-color: #27354a;
   color: #4cdd84;
   text-align: center;
+
+  /* border: 2px solid #4cdd84; */
 }
 
 #input-length::placeholder {
